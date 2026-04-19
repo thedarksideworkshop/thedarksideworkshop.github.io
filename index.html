@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dark Side Workshop — Custom 3D Printed Pendants</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:Arial,sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;}
+  a{color:#d4a017;text-decoration:none;}
+  nav{background:#111;border-bottom:1px solid #2a2a2a;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+  .nav-logo{font-size:11px;letter-spacing:3px;color:#d4a017;text-transform:uppercase;font-weight:700;}
+  .nav-links{display:flex;gap:1.5rem;font-size:13px;color:#aaa;}
+  .nav-links a:hover{color:#d4a017;}
+  .hero{background:#111;text-align:center;padding:4rem 1rem 3rem;border-bottom:1px solid #2a2a2a;}
+  .hero-badge{display:inline-block;font-size:11px;padding:3px 12px;border-radius:20px;background:#2a1f00;color:#d4a017;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;}
+  .hero h1{font-size:42px;font-weight:700;color:#fff;margin-bottom:0.75rem;letter-spacing:1px;}
+  .hero h1 span{color:#d4a017;}
+  .hero p{font-size:16px;color:#aaa;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6;}
+  .hero-btn{display:inline-block;padding:0.85rem 2rem;background:#d4a017;color:#111;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity 0.15s;}
+  .hero-btn:hover{opacity:0.85;}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#2a2a2a;border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;}
+  .feature{background:#111;padding:1.5rem;text-align:center;}
+  .feature-icon{font-size:28px;margin-bottom:0.5rem;}
+  .feature h3{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px;}
+  .feature p{font-size:12px;color:#888;line-height:1.5;}
+  .customizer-wrap{max-width:720px;margin:0 auto;padding:2rem 1rem 4rem;}
+  .customizer-wrap h2{font-size:26px;font-weight:700;margin-bottom:0.4rem;text-align:center;}
+  .customizer-wrap>p{font-size:14px;color:#888;text-align:center;margin-bottom:2rem;}
+  .card{background:#111;border:1px solid #2a2a2a;border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+  .gold-label{font-size:11px;font-weight:700;color:#d4a017;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+  .preview-area{background:#0a0a0a;border-radius:12px;padding:1.5rem 1rem;text-align:center;margin-bottom:1.25rem;min-height:180px;display:flex;align-items:center;justify-content:center;border:1px solid #2a2a2a;}
+  .options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.25rem;}
+  .opt{border:1px solid #2a2a2a;border-radius:8px;padding:0.75rem;cursor:pointer;transition:all 0.15s;background:#0a0a0a;}
+  .opt:hover{border-color:#d4a017;background:#1a1500;}
+  .opt.sel{border:2px solid #d4a017;background:#2a1f00;}
+  .opt p{font-size:13px;font-weight:600;color:#fff;}
+  .opt span{font-size:11px;color:#888;}
+  .color-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.25rem;}
+  .cswatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:border 0.15s;}
+  .cswatch.sel{border:3px solid #d4a017;}
+  .summary-box{background:#0a0a0a;border-radius:8px;padding:1.25rem;margin-bottom:1.25rem;border:1px solid #2a2a2a;}
+  .sum-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:#aaa;}
+  .sum-row.total{font-weight:700;font-size:16px;border-top:1px solid #2a2a2a;margin-top:8px;padding-top:10px;color:#d4a017;}
+  .order-btn{width:100%;padding:1rem;border-radius:8px;background:#d4a017;color:#111;border:none;font-size:16px;font-weight:700;cursor:pointer;transition:opacity 0.15s;letter-spacing:0.5px;}
+  .order-btn:hover{opacity:0.85;}
+  .order-btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .success-msg{display:none;background:#0d1f0d;border:1px solid #1a4d1a;border-radius:8px;padding:1.25rem;text-align:center;font-size:14px;color:#6fcf6f;margin-top:1rem;line-height:1.6;}
+  .error-msg{display:none;background:#1f0d0d;border:1px solid #4d1a1a;border-radius:8px;padding:0.75rem 1rem;font-size:13px;color:#f87171;margin-bottom:0.75rem;}
+  input[type=text],input[type=email],textarea{width:100%;padding:0.7rem 0.85rem;font-size:14px;border-radius:8px;border:1px solid #2a2a2a;background:#0a0a0a;color:#fff;margin-bottom:0.5rem;outline:none;transition:border 0.15s;}
+  input[type=text]:focus,input[type=email]:focus,textarea:focus{border-color:#d4a017;}
+  input[type=email].invalid{border:1.5px solid #f87171;}
+  .hint{font-size:11px;color:#666;margin-bottom:1.25rem;line-height:1.5;}
+  footer{background:#111;border-top:1px solid #2a2a2a;padding:2rem;text-align:center;}
+  footer p{font-size:12px;color:#555;}
+  footer span{color:#d4a017;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">The Dark Side Workshop</div>
+  <div class="nav-links">
+    <a href="#customizer">Design yours</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-badge">Custom 3D Printed Jewelry</p>
+  <h1>Your words.<br><span>Your pendant.</span></h1>
+  <p>Chunky 3D printed word pendants and hype chains made to order. Type your word, pick your style, and we print it fresh just for you.</p>
+  <a class="hero-btn" href="#customizer">Design your pendant</a>
+</div>
+
+<div class="features">
+  <div class="feature">
+    <div class="feature-icon">✦</div>
+    <h3>Fully custom</h3>
+    <p>Any word, name or phrase printed in chunky 3D letters</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🖤</div>
+    <h3>Made to order</h3>
+    <p>Every pendant is printed fresh just for you</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Fast turnaround</h3>
+    <p>Most orders shipped within 3 to 5 days</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">★</div>
+    <h3>Premium filament</h3>
+    <p>Printed on Bambu Lab with high quality PLA</p>
+  </div>
+</div>
+
+<div class="customizer-wrap" id="customizer">
+  <h2>Design your pendant</h2>
+  <p>Customize every detail below — the preview updates live as you go</p>
+
+  <div class="card">
+    <p class="gold-label">Step 1 — your word or name</p>
+    <input type="text" id="wordInput" maxlength="10" placeholder="Type your word or name..." oninput="updatePreview()" value="LOVE">
+    <p class="hint">Max 10 characters — the letters ARE the pendant, thick and chunky with a ring on top</p>
+
+    <p class="gold-label">Live preview</p>
+    <div class="preview-area">
+      <canvas id="pendantCanvas" width="580" height="180" style="max-width:100%;"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="gold-label">Step 2 — letter style</p>
+    <div class="options-grid" id="styleGrid">
+      <div class="opt sel" onclick="selectStyle(this,'chunky','Chunky block')"><p>Chunky block</p><span>Bold hype look</span></div>
+      <div class="opt" onclick="selectStyle(this,'serif','Elegant serif')"><p>Elegant serif</p><span>Classic refined</span></div>
+      <div class="opt" onclick="selectStyle(this,'script','Script cursive')"><p>Script cursive</p><span>Ohana flowing style</span></div>
+    </div>
+
+    <p class="gold-label">Step 3 — filament color</p>
+    <div class="color-row">
+      <div class="cswatch sel" style="background:#fbbf24;" onclick="selectColor(this,'Gold','#fbbf24','#92400e')" title="Gold"></div>
+      <div class="cswatch" style="background:#d1d5db;" onclick="selectColor(this,'Silver','#d1d5db','#6b7280')" title="Silver"></div>
+      <div class="cswatch" style="background:#f9a8d4;" onclick="selectColor(this,'Pink','#f9a8d4','#9d174d')" title="Pink"></div>
+      <div class="cswatch" style="background:#6ee7b7;" onclick="selectColor(this,'Mint','#6ee7b7','#065f46')" title="Mint"></div>
+      <div class="cswatch" style="background:#93c5fd;" onclick="selectColor(this,'Blue','#93c5fd','#1e40af')" title="Blue"></div>
+      <div class="cswatch" style="background:#c084fc;" onclick="selectColor(this,'Purple','#c084fc','#6b21a8')" title="Purple"></div>
+      <div class="cswatch" style="background:#fb923c;" onclick="selectColor(this,'Orange','#fb923c','#9a3412')" title="Orange"></div>
+      <div class="cswatch" style="background:#f87171;" onclick="selectColor(this,'Red','#f87171','#991b1b')" title="Red"></div>
+      <div class="cswatch" style="background:#374151;border:2px solid #555;" onclick="selectColor(this,'Black','#374151','#9ca3af')" title="Black"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="gold-label">Step 4 — size</p>
+    <div class="options-grid" id="sizeGrid">
+      <div class="opt sel" onclick="selectSize(this,'Small',12.99)"><p>Small</p><span>3" tall x 4" long &bull; $12.99</span></div>
+      <div class="opt" onclick="selectSize(this,'Medium',17.99)"><p>Medium</p><span>4" tall x 6" long &bull; $17.99</span></div>
+      <div class="opt" onclick="selectSize(this,'Large',24.99)"><p>Large</p><span>5" tall x 8" long &bull; $24.99</span></div>
+    </div>
+
+    <p class="gold-label">Step 5 — chain</p>
+    <div class="options-grid" id="chainGrid">
+      <div class="opt sel" onclick="selectChain(this,'Not included',0)"><p>Pendant only</p><span>No chain included</span></div>
+      <div class="opt" onclick="selectChain(this,'Included',4.99)"><p>Add a chain</p><span>18" chain &bull; +$4.99</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="gold-label">Step 6 — your contact email</p>
+    <input type="email" id="emailInput" placeholder="your@email.com" oninput="clearEmailError()">
+    <p class="hint">We will email you to confirm your design before we start printing — no surprises!</p>
+
+    <p class="gold-label">Special notes</p>
+    <textarea placeholder="eg. gift message, specific font details, color notes..." style="min-height:70px;" id="notes"></textarea>
+
+    <div class="summary-box">
+      <div class="sum-row"><span>Word</span><span id="pSumWord">LOVE</span></div>
+      <div class="sum-row"><span>Style</span><span id="pSumStyle">Chunky block</span></div>
+      <div class="sum-row"><span>Color</span><span id="pSumColor">Gold</span></div>
+      <div class="sum-row"><span>Size</span><span id="pSumSize">Small — 3" tall x 4" long</span></div>
+      <div class="sum-row"><span>Chain</span><span id="pSumChain">Not included</span></div>
+      <div class="sum-row"><span>Shipping</span><span>$3.99</span></div>
+      <div class="sum-row total"><span>Total</span><span id="pSumTotal">$16.98</span></div>
+    </div>
+
+    <div class="error-msg" id="errorMsg">Please enter a valid email address so we can confirm your order!</div>
+    <button class="order-btn" id="orderBtn" onclick="placeOrder()">Place my order</button>
+    <div class="success-msg" id="successMsg">
+      <strong>Order received!</strong><br>
+      We will email <span id="confirmEmail" style="color:#d4a017;font-weight:700;"></span> within 24 hours to confirm your design before we start printing your pendant!
+    </div>
+  </div>
+</div>
+
+<div id="about" style="background:#111;border-top:1px solid #2a2a2a;padding:3rem 1rem;">
+  <div style="max-width:600px;margin:0 auto;text-align:center;">
+    <p style="font-size:11px;letter-spacing:3px;color:#d4a017;text-transform:uppercase;margin-bottom:0.75rem;">About us</p>
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:1rem;">The Dark Side Workshop</h2>
+    <p style="font-size:14px;color:#888;line-height:1.8;margin-bottom:1.5rem;">We are a small 3D printing business passionate about making unique custom pieces. Every pendant is printed fresh on our Bambu Lab printer using premium filament. We personally review every order before printing to make sure it comes out perfect.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:#2a2a2a;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;">
+      <div style="background:#0a0a0a;padding:1rem;text-align:center;"><p style="font-size:11px;color:#666;margin-bottom:4px;">Response time</p><span style="font-size:13px;color:#d4a017;">Within 24 hours</span></div>
+      <div style="background:#0a0a0a;padding:1rem;text-align:center;"><p style="font-size:11px;color:#666;margin-bottom:4px;">Print turnaround</p><span style="font-size:13px;color:#d4a017;">3 to 5 days</span></div>
+      <div style="background:#0a0a0a;padding:1rem;text-align:center;"><p style="font-size:11px;color:#666;margin-bottom:4px;">Shipping</p><span style="font-size:13px;color:#d4a017;">US wide</span></div>
+      <div style="background:#0a0a0a;padding:1rem;text-align:center;"><p style="font-size:11px;color:#666;margin-bottom:4px;">Custom orders</p><span style="font-size:13px;color:#d4a017;">Always welcome</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <span>The Dark Side Workshop</span> — All rights reserved</p>
+  <p style="margin-top:6px;">Custom 3D printed pendants made with love in the USA</p>
+</footer>
+
+<script>
+let st={
+  word:'LOVE',style:'chunky',fontName:'Chunky block',
+  fillColor:'#fbbf24',shadowColor:'#92400e',colorName:'Gold',
+  size:'Small',sizeLabel:'Small — 3" tall x 4" long',price:12.99,
+  chain:'Not included',chainPrice:0
+};
+
+function getFont(size){
+  if(st.style==='script') return 'italic 900 '+size+'px Georgia,serif';
+  if(st.style==='serif') return '900 '+size+'px Georgia,serif';
+  return '900 '+size+'px Arial Black,sans-serif';
+}
+
+function drawPendant(){
+  const canvas=document.getElementById('pendantCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const word=st.word||'?';
+  const fontSize=82;
+  const depth=9;
+  const ringR=18;
+  const centerX=W/2;
+  const textBaseline=H-16;
+  const letterTop=textBaseline-fontSize*0.78;
+  const ringCY=letterTop;
+
+  ctx.font=getFont(fontSize);
+  const textW=ctx.measureText(word).width;
+  const startX=(W-textW)/2;
+
+  for(let d=depth;d>0;d--){
+    ctx.fillStyle=st.shadowColor;
+    ctx.font=getFont(fontSize);
+    ctx.fillText(word,startX+d*0.6,textBaseline+d*0.5);
+  }
+  ctx.font=getFont(fontSize);
+  ctx.fillStyle=st.fillColor;
+  ctx.fillText(word,startX,textBaseline);
+  ctx.strokeStyle=st.shadowColor;
+  ctx.lineWidth=2;
+  ctx.strokeText(word,startX,textBaseline);
+
+  ctx.beginPath();
+  ctx.arc(centerX,ringCY,ringR,0,Math.PI*2);
+  ctx.fillStyle=st.fillColor;
+  ctx.fill();
+  ctx.strokeStyle=st.shadowColor;
+  ctx.lineWidth=4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(centerX,ringCY,ringR*0.45,0,Math.PI*2);
+  ctx.fillStyle='#0a0a0a';
+  ctx.fill();
+}
+
+function updatePreview(){
+  st.word=document.getElementById('wordInput').value.toUpperCase()||'?';
+  document.getElementById('pSumWord').textContent=st.word;
+  drawPendant();
+}
+function selectStyle(el,style,name){
+  document.querySelectorAll('#styleGrid .opt').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');st.style=style;st.fontName=name;
+  document.getElementById('pSumStyle').textContent=name;
+  drawPendant();
+}
+function selectColor(el,name,fill,shadow){
+  document.querySelectorAll('.cswatch').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');st.fillColor=fill;st.shadowColor=shadow;st.colorName=name;
+  document.getElementById('pSumColor').textContent=name;
+  drawPendant();
+}
+function selectSize(el,name,price){
+  document.querySelectorAll('#sizeGrid .opt').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');st.size=name;st.price=price;
+  const label=el.querySelector('span').textContent.split('•')[0].trim();
+  st.sizeLabel=name+' — '+label;
+  document.getElementById('pSumSize').textContent=st.sizeLabel;
+  updateTotal();
+}
+function selectChain(el,name,price){
+  document.querySelectorAll('#chainGrid .opt').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');st.chain=name;st.chainPrice=price;
+  document.getElementById('pSumChain').textContent=name;
+  updateTotal();
+}
+function updateTotal(){
+  document.getElementById('pSumTotal').textContent='$'+(st.price+st.chainPrice+3.99).toFixed(2);
+}
+function clearEmailError(){
+  const email=document.getElementById('emailInput');
+  email.classList.remove('invalid');
+  document.getElementById('errorMsg').style.display='none';
+}
+function placeOrder(){
+  const emailEl=document.getElementById('emailInput');
+  const email=emailEl.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    emailEl.classList.add('invalid');
+    document.getElementById('errorMsg').style.display='block';
+    emailEl.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  document.getElementById('confirmEmail').textContent=email;
+  document.getElementById('successMsg').style.display='block';
+  const btn=document.getElementById('orderBtn');
+  btn.textContent='Order placed!';btn.disabled=true;
+  document.getElementById('successMsg').scrollIntoView({behavior:'smooth',block:'center'});
+}
+drawPendant();
+</script>
+</body>
+</html>
